@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Card Texture Generator</title>
+</head>
+<body>
+    <h2>ID Card Texture Generator</h2>
+    <canvas id="canvas" width="1024" height="1448"></canvas>
+    <br>
+    <button onclick="downloadTexture()">Download Texture</button>
+    
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Dark background
+        ctx.fillStyle = '#0a0a0a';
+        ctx.fillRect(0, 0, 1024, 1448);
+        
+        // Load and draw profile image
+        const profileImg = new Image();
+        profileImg.crossOrigin = 'anonymous';
+        profileImg.onload = function() {
+            // Username at top
+            ctx.fillStyle = '#00ff41';
+            ctx.font = 'bold 60px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('samarpitjain', 512, 150);
+            
+            // Profile image (grayscale effect)
+            ctx.save();
+            ctx.filter = 'grayscale(100%)';
+            ctx.drawImage(profileImg, 162, 250, 700, 700);
+            ctx.restore();
+            
+            // Role text at bottom
+            ctx.fillStyle = '#666666';
+            ctx.font = '42px Arial';
+            ctx.fillText('Software Developer', 512, 1050);
+            
+            // QR code on back (flipped)
+            const qrImg = new Image();
+            qrImg.crossOrigin = 'anonymous';
+            qrImg.onload = function() {
+                ctx.save();
+                ctx.translate(1024, 0);
+                ctx.scale(-1, 1);
+                ctx.drawImage(qrImg, 312, 574, 400, 400);
+                ctx.restore();
+            };
+            qrImg.src = '../public/assets/images/qr.png';
+        };
+        profileImg.src = '../public/assets/images/profile.jpg';
+        
+        function downloadTexture() {
+            const link = document.createElement('a');
+            link.download = 'card-texture.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+    </script>
+</body>
+</html>
